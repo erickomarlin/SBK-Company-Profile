@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 function Projects() {
   return (
     <div>
-      <div className="bg-[url(/src/assets/background6.jpg)] bg-no-repeat bg-cover bg-center min-h-110 p-6 md:px-8 md:pt-12">
+      <div className="bg-[url(/src/assets/backgroundimages/background6.jpg)] bg-no-repeat bg-cover bg-center min-h-110 p-6 md:px-8 md:pt-12">
         <motion.h1
           initial={{ y: -50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}

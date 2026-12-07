@@ -1,4 +1,4 @@
-import generalContractorImage from "../assets/generalcontractor.jpg";
+import generalContractorImage from "../assets/generalcontractor.jpeg";
 import designAndBuildImage from "../assets/designandbuild.jpg";
 import { motion } from "framer-motion";
 

@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import logo2 from "../assets/logo2.jpg";
+import logo from "../assets/logo.jpeg";
 import HamburgerMenu from "./HamburgerMenu";
 
 export default function Navbar() {
@@ -11,9 +11,9 @@ export default function Navbar() {
         className="flex items-center gap-3 hover:transition-all hover:scale-105 active:scale-100"
       >
         <img
-          src={logo2}
+          src={logo}
           alt="SBK Logo"
-          className="h-8 w-auto object-contain rounded-full"
+          className="h-8 w-auto object-contain rounded-sm"
         />
       </NavLink>
 

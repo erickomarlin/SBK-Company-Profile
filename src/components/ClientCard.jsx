@@ -1,8 +1,8 @@
-import riverPadelLogo from "../assets/riverpadel.jpeg";
-import jungleTennisLogo from "../assets/jungletennis.webp";
-import icaLogo from "../assets/ICA.png";
-import senresLogo from "../assets/senres.png";
-import baramultiLogo from "../assets/baramulti.JPG";
+import riverPadelLogo from "../assets/clients/riverpadel.jpeg";
+import jungleTennisLogo from "../assets/clients/jungletennis.webp";
+import icaLogo from "../assets/clients/ICA.png";
+import senresLogo from "../assets/clients/senres.png";
+import baramultiLogo from "../assets/clients/baramulti.JPG";
 import { motion } from "framer-motion";
 
 function ClientCard() {

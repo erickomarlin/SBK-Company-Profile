@@ -15,7 +15,7 @@ function About() {
   return (
     <div className="overflow-x-hidden">
       {/* WHO WE ARE */}
-      <div className="bg-[url(/src/assets/background6.jpg)] bg-no-repeat bg-cover bg-center min-h-110 px-6 pt-6 pb-12 md:px-8 md:pt-12 lg:flex lg:px-12">
+      <div className="bg-[url(/src/assets/backgroundimages/background6.jpg)] bg-no-repeat bg-cover bg-center min-h-110 px-6 pt-6 pb-12 md:px-8 md:pt-12 lg:flex lg:px-12">
         <div className="md:max-w-5xl lg:flex-2">
           <motion.h1 style={{ x: x1 }} className="heading">
             About Us
@@ -50,14 +50,14 @@ function About() {
         </div>
         <motion.div
           style={{ x: x3 }}
-          className="lg:flex-1 lg:bg-[url(/src/assets/background2sketch.jpg)] lg:ml-12 lg:bg-cover lg:bg-no-repeat"
+          className="lg:flex-1 lg:bg-[url(/src/assets/commonbuilding.jpg)] lg:ml-12 lg:bg-cover lg:bg-no-repeat"
         ></motion.div>
       </div>
 
       {/* VISION AND MISSION */}
       <div
         id="vision-mission"
-        className="bg-[url(/src/assets/background6.jpg)] bg-no-repeat bg-cover bg-center px-6 pt-6 pb-12 lg:text-right lg:pt-18 lg:px-12 lg:flex lg:gap-8"
+        className="bg-[url(/src/assets/backgroundimages/background6.jpg)] bg-no-repeat bg-cover bg-center px-6 pt-6 pb-12 lg:text-right lg:pt-18 lg:px-12 lg:flex lg:gap-8"
       >
         <motion.div
           style={{ x: x6 }}
@@ -104,7 +104,7 @@ function About() {
       {/* VALUE AND CORE */}
       <div
         id="value-core"
-        className="bg-[url(/src/assets/background6.jpg)] bg-no-repeat bg-cover bg-center px-6 pt-6 pb-12
+        className="bg-[url(/src/assets/backgroundimages/background6.jpg)] bg-no-repeat bg-cover bg-center px-6 pt-6 pb-12
          lg:pt-18 lg:px-12 lg:flex lg:gap-8"
       >
         <div>
@@ -176,7 +176,7 @@ function About() {
         <div className="hidden lg:block lg:bg-[url(/src/assets/corevalue.jpg)] lg:flex-1 lg:ml-12 lg:bg-cover lg:bg-no-repeat lg:bg-center"></div>
       </div>
 
-      <div className="bg-[url(/src/assets/background7.JPG)] w-full h-70 bg-center"></div>
+      <div className="bg-[url(/src/assets/backgroundimages/background7.JPG)] w-full h-70 bg-center"></div>
     </div>
   );
 }

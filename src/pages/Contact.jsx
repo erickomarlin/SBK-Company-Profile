@@ -45,7 +45,7 @@ function Contact() {
 
   return (
     <div>
-      <div className="bg-[url(/src/assets/background6.jpg)] bg-no-repeat bg-cover bg-center p-6 pb-12 md:px-8 md:pt-12">
+      <div className="bg-[url(/src/assets/backgroundimages/background6.jpg)] bg-no-repeat bg-cover bg-center p-6 pb-12 md:px-8 md:pt-12">
         <div>
           <motion.h1
             initial={{ y: -50, opacity: 0 }}
@@ -186,7 +186,7 @@ function Contact() {
         </div>
       </div>
 
-      <div className="bg-[url(/src/assets/background3.jpg)] w-full h-30 bg-center"></div>
+      <div className="bg-[url(/src/assets/backgroundimages/background3.jpg)] w-full h-30 bg-center bg-cover"></div>
     </div>
   );
 }

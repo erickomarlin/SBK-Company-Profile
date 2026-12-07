@@ -1,8 +1,9 @@
-import projectRiverPadel from "../assets/projectriverpadel.JPG";
-import projectJungleTennis from "../assets/projectjungletennis.JPG";
-import projectIca from "../assets/projectica.jpeg";
-import projectBaramulti from "../assets/baramulti.JPG";
-import projectSenres from "../assets/projectsenres.JPG";
+import coverImageRiverPadel from "../assets/coverimages/riverpadel.JPG";
+import coverImageJungleTennis from "../assets/coverimages/jungletennis.JPG";
+import coverImageStudio from "../assets/coverimages/studio.jpeg";
+import coverImageIca from "../assets/coverimages/ica.jpeg";
+import coverImageBaramulti from "../assets/coverimages/baramulti.jpg";
+import coverImageSenres from "../assets/coverimages/senres.JPG";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
@@ -32,6 +33,19 @@ function ProjectCard() {
 
   // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
   const jungleTennisImages = Object.entries(jungleTennisModules)
+    .sort(([pathA], [pathB]) =>
+      pathA.localeCompare(pathB, undefined, { numeric: true }),
+    )
+    .map(([, src]) => src);
+
+  // Automatically import all images in the studio folder
+  const studioModules = import.meta.glob(
+    "../assets/projectimages/studio/*.{jpeg,jpg,png,JPG,JPEG}",
+    { eager: true, import: "default" },
+  );
+
+  // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
+  const studioImages = Object.entries(studioModules)
     .sort(([pathA], [pathB]) =>
       pathA.localeCompare(pathB, undefined, { numeric: true }),
     )
@@ -81,35 +95,42 @@ function ProjectCard() {
       id: 1,
       name: "River Padel",
       year: "2024-2025",
-      coverImg: projectRiverPadel,
+      coverImg: coverImageRiverPadel,
       images: riverPadelImages,
     },
     {
       id: 2,
       name: "Jungle Tennis",
       year: "2023-2024",
-      coverImg: projectJungleTennis,
+      coverImg: coverImageJungleTennis,
       images: jungleTennisImages,
+    },
+    {
+      id: 3,
+      name: "Studio Jungle Tennis",
+      year: "2024-2025",
+      coverImg: coverImageStudio,
+      images: studioImages,
     },
     {
       id: 3,
       name: "Integrated Children Academy",
       year: "2024",
-      coverImg: projectIca,
+      coverImg: coverImageIca,
       images: icaImages,
     },
     {
       id: 4,
       name: "Baramulti",
       year: "2025-2026",
-      coverImg: projectBaramulti,
+      coverImg: coverImageBaramulti,
       images: baramultiImages,
     },
     {
       id: 5,
       name: "Senayan Residence",
       year: "2018-2026",
-      coverImg: projectSenres,
+      coverImg: coverImageSenres,
       images: senayanImages,
     },
   ];

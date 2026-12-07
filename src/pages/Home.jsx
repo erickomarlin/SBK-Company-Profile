@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 function Home() {
   return (
-    <div className="bg-[url(/src/assets/Background1-sketch.jpg)] bg-no-repeat  bg-contain bg-center lg:bg-cover p-6 pt-8 flex flex-col justify-start items-start min-h-screen md:px-10 ">
+    <div className="bg-[url(/src/assets/backgroundimages/background1-sketch.jpg)] bg-no-repeat  bg-contain bg-center lg:bg-cover p-6 pt-8 flex flex-col justify-start items-start min-h-screen md:px-10 ">
       <motion.h1
         className="text-accent mx-auto text-4xl lg:font-bold lg:text-7xl lg:mt-55"
         initial={{ opacity: 0, y: -25 }}
