@@ -19,7 +19,7 @@ function Projects() {
         </motion.h1>
         <ProjectCard />
       </div>
-      <div className="bg-[url(/src/assets/background3.jpg)] w-full h-30 bg-center"></div>
+      <div className="bg-[url(/src/assets/backgroundimages/background3.jpg)] w-full h-30 bg-center bg-cover"></div>
     </div>
   );
 }

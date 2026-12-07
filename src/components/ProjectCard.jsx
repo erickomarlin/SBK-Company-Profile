@@ -2,7 +2,7 @@ import coverImageRiverPadel from "../assets/coverimages/riverpadel.JPG";
 import coverImageJungleTennis from "../assets/coverimages/jungletennis.JPG";
 import coverImageStudio from "../assets/coverimages/studio.jpeg";
 import coverImageIca from "../assets/coverimages/ica.jpeg";
-import coverImageBaramulti from "../assets/coverimages/baramulti.jpg";
+import coverImageRestoSuma from "../assets/coverimages/restosuma.jpg";
 import coverImageSenres from "../assets/coverimages/senres.JPG";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
@@ -65,13 +65,13 @@ function ProjectCard() {
     .map(([, src]) => src);
 
   // Automatically import all images in the baramulti folder
-  const baramultiModules = import.meta.glob(
-    "../assets/projectimages/baramulti/*.{jpeg,jpg,png,JPG,JPEG}",
+  const restoSumaModules = import.meta.glob(
+    "../assets/projectimages/restosuma/*.{jpeg,jpg,png,JPG,JPEG}",
     { eager: true, import: "default" },
   );
 
   // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
-  const baramultiImages = Object.entries(baramultiModules)
+  const restoSumaImages = Object.entries(restoSumaModules)
     .sort(([pathA], [pathB]) =>
       pathA.localeCompare(pathB, undefined, { numeric: true }),
     )
@@ -113,25 +113,74 @@ function ProjectCard() {
       images: studioImages,
     },
     {
-      id: 3,
-      name: "Integrated Children Academy",
+      id: 4,
+      name: "Perbaikan Atap ICA",
       year: "2024",
       coverImg: coverImageIca,
       images: icaImages,
     },
     {
-      id: 4,
-      name: "Baramulti",
+      id: 5,
+      name: "Resto Suma Blok M",
       year: "2025-2026",
-      coverImg: coverImageBaramulti,
-      images: baramultiImages,
+      coverImg: coverImageRestoSuma,
+      images: restoSumaImages,
     },
     {
-      id: 5,
-      name: "Senayan Residence",
+      id: 6,
+      name: "Rumah Senayan Residence",
       year: "2018-2026",
       coverImg: coverImageSenres,
       images: senayanImages,
+    },
+    {
+      id: 7,
+      name: "Pilates Senayan",
+      year: "2023-2024",
+      coverImg: coverImagePilatesSenayan,
+      images: pilatesSenayanImages,
+    },
+    {
+      id: 8,
+      name: "Office & Avenzel Hotel",
+      year: "-",
+      coverImg: coverImageAvenzel,
+      images: avenzelImages,
+    },
+    {
+      id: 9,
+      name: "Mall Bandara City",
+      year: "-",
+      coverImg: coverImageMallBandaraCity,
+      images: mallBandaraCityImages,
+    },
+    {
+      id: 10,
+      name: "Kantin Ramp",
+      year: "2024-2025",
+      coverImg: coverImageKantinRamp,
+      images: kantinRampImages,
+    },
+    {
+      id: 11,
+      name: "Padel Haji Nawi",
+      year: "2024-2025",
+      coverImg: coverImagePadelHajiNawi,
+      images: padelHajiNawiImages,
+    },
+    {
+      id: 12,
+      name: "Bioskop Jati Asih",
+      year: "-",
+      coverImg: coverImageBioskopJatiAsih,
+      images: BioskopJatiAsihImages,
+    },
+    {
+      id: 13,
+      name: "RSIA Bina Medika",
+      year: "2019-2020",
+      coverImg: coverImageRsiaBinaMedika,
+      images: rsiaBinaMedikaImages,
     },
   ];
 
@@ -169,7 +218,7 @@ function ProjectCard() {
         damping: 5,
         delay: 0.2,
       }}
-      className="w-100  mx-auto pb-10 md:grid md:grid-cols-2 md:gap-10 md:w-180 lg:w-230  "
+      className="w-90  mx-auto pb-10 md:grid md:grid-cols-2 md:gap-10 md:w-180 lg:w-230  "
     >
       {projectList.map((i) => (
         <div
