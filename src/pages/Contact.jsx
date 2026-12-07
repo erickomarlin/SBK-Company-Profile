@@ -1,4 +1,4 @@
-import SBKbuilding from "/src/assets/SBKbuilding.JPG";
+import SBKbuilding from "/src/assets/SBKbuilding.jpeg";
 import { useState } from "react";
 import { motion } from "framer-motion";
 
