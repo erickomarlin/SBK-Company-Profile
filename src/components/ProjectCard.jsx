@@ -1,9 +1,10 @@
 import projectRiverPadel from "../assets/projectriverpadel.JPG";
 import projectJungleTennis from "../assets/projectjungletennis.JPG";
 import projectIca from "../assets/projectica.jpeg";
-import projectBaramulti from "../assets/baramulti.png";
+import projectBaramulti from "../assets/baramulti.JPG";
 import projectSenres from "../assets/projectsenres.JPG";
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
 function ProjectCard() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -11,51 +12,105 @@ function ProjectCard() {
   const openModal = (project) => setSelectedProject(project);
   const closeModal = () => setSelectedProject(null);
 
+  // Automatically import all images in the riverpadel folder
+  const riverPadelModules = import.meta.glob(
+    "../assets/projectimages/riverpadel/*.{jpeg,jpg,png,JPG,JPEG}",
+    { eager: true, import: "default" },
+  );
+  // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
+  const riverPadelImages = Object.entries(riverPadelModules)
+    .sort(([pathA], [pathB]) =>
+      pathA.localeCompare(pathB, undefined, { numeric: true }),
+    )
+    .map(([, src]) => src);
+
+  // Automatically import all images in the jungletennis folder
+  const jungleTennisModules = import.meta.glob(
+    "../assets/projectimages/jungletennis/*.{jpeg,jpg,png,JPG,JPEG}",
+    { eager: true, import: "default" },
+  );
+
+  // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
+  const jungleTennisImages = Object.entries(jungleTennisModules)
+    .sort(([pathA], [pathB]) =>
+      pathA.localeCompare(pathB, undefined, { numeric: true }),
+    )
+    .map(([, src]) => src);
+
+  // Automatically import all images in the senayan folder
+  const senayanModules = import.meta.glob(
+    "../assets/projectimages/senayan/*.{jpeg,jpg,png,JPG,JPEG}",
+    { eager: true, import: "default" },
+  );
+
+  // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
+  const senayanImages = Object.entries(senayanModules)
+    .sort(([pathA], [pathB]) =>
+      pathA.localeCompare(pathB, undefined, { numeric: true }),
+    )
+    .map(([, src]) => src);
+
+  // Automatically import all images in the baramulti folder
+  const baramultiModules = import.meta.glob(
+    "../assets/projectimages/baramulti/*.{jpeg,jpg,png,JPG,JPEG}",
+    { eager: true, import: "default" },
+  );
+
+  // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
+  const baramultiImages = Object.entries(baramultiModules)
+    .sort(([pathA], [pathB]) =>
+      pathA.localeCompare(pathB, undefined, { numeric: true }),
+    )
+    .map(([, src]) => src);
+
+  // Automatically import all images in the ica folder
+  const icaModules = import.meta.glob(
+    "../assets/projectimages/ica/*.{jpeg,jpg,png,JPG,JPEG}",
+    { eager: true, import: "default" },
+  );
+
+  // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
+  const icaImages = Object.entries(icaModules)
+    .sort(([pathA], [pathB]) =>
+      pathA.localeCompare(pathB, undefined, { numeric: true }),
+    )
+    .map(([, src]) => src);
+
   const projectList = [
     {
       id: 1,
       name: "River Padel",
       year: "2024-2025",
       coverImg: projectRiverPadel,
-      img1: projectRiverPadel,
-      img2: projectRiverPadel,
-      img3: projectRiverPadel,
+      images: riverPadelImages,
     },
     {
       id: 2,
       name: "Jungle Tennis",
       year: "2023-2024",
       coverImg: projectJungleTennis,
-      img1: projectJungleTennis,
-      img2: projectJungleTennis,
-      img3: projectJungleTennis,
+      images: jungleTennisImages,
     },
     {
       id: 3,
       name: "Integrated Children Academy",
       year: "2024",
       coverImg: projectIca,
-      img1: projectIca,
-      img2: projectIca,
-      img3: projectIca,
+      images: icaImages,
     },
     {
       id: 4,
       name: "Baramulti",
       year: "2025-2026",
       coverImg: projectBaramulti,
-      img1: projectBaramulti,
-      img2: projectBaramulti,
-      img3: projectBaramulti,
+      images: baramultiImages,
     },
     {
       id: 5,
       name: "Senayan Residence",
       year: "2018-2026",
       coverImg: projectSenres,
-      img1: projectSenres,
-      img2: projectSenres,
-      img3: projectSenres,
+      images: senayanImages,
     },
   ];
 
@@ -84,7 +139,17 @@ function ProjectCard() {
   };
 
   return (
-    <div className="w-100  mx-auto pb-10 md:grid md:grid-cols-2 md:gap-10 md:w-180 lg:w-230  ">
+    <motion.div
+      initial={{ y: -50, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{
+        type: "spring",
+        stiffness: 75,
+        damping: 5,
+        delay: 0.2,
+      }}
+      className="w-100  mx-auto pb-10 md:grid md:grid-cols-2 md:gap-10 md:w-180 lg:w-230  "
+    >
       {projectList.map((i) => (
         <div
           key={i.id}
@@ -114,10 +179,10 @@ function ProjectCard() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
           onClick={handleBackdropClick}
         >
-          <div className="relative max-w-2xl w-full bg-white rounded-lg p-6 text-white shadow-2xl">
+          <div className="relative max-w-5xl w-full bg-gray-100 rounded-md p-6">
             <button
               onClick={closeModal}
-              className="absolute top-4 right-4 text-accent transition-all hover:text-black hover:scale-105 active:scale-100 text-xl font-bold"
+              className="absolute top-4 right-4 text-accent transition-all border rounded-full w-7 h-7 hover:text-black hover:scale-110 active:scale-100 text-xl font-bold"
             >
               X
             </button>
@@ -128,42 +193,20 @@ function ProjectCard() {
               {selectedProject.year}
             </p>
 
-            <div className="grid grid-cols-3 gap-4">
-              <img
-                src={selectedProject.img1}
-                alt={selectedProject.name}
-                className="projectImages"
-              />
-              <img
-                src={selectedProject.img2}
-                alt={selectedProject.name}
-                className="projectImages"
-              />
-              <img
-                src={selectedProject.img3}
-                alt={selectedProject.name}
-                className="projectImages"
-              />
-              <img
-                src={selectedProject.img3}
-                alt={selectedProject.name}
-                className="projectImages"
-              />
-              <img
-                src={selectedProject.img3}
-                alt={selectedProject.name}
-                className="projectImages"
-              />
-              <img
-                src={selectedProject.img3}
-                alt={selectedProject.name}
-                className="projectImages"
-              />
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-6 max-h-150 px-5 overflow-y-scroll">
+              {selectedProject.images.map((image, index) => (
+                <img
+                  key={index}
+                  src={image}
+                  alt={`${selectedProject.name} ${index + 1}`}
+                  className="projectImages"
+                />
+              ))}
             </div>
           </div>
         </div>
       )}
-    </div>
+    </motion.div>
   );
 }
 

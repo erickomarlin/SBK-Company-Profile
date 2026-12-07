@@ -4,7 +4,7 @@ import HamburgerMenu from "./HamburgerMenu";
 
 export default function Navbar() {
   return (
-    <nav className="sticky top-0 z-50 w-full h-16 bg-main opacity-95 text-white text-sm font-semibold px-6 flex items-center justify-between shadow-md md:px-10">
+    <nav className="sticky top-0 z-50 w-full h-16 bg-main text-white text-sm  px-6 flex items-center justify-between shadow-md md:px-10">
       {/* Logo & Brand Title */}
       <NavLink
         to="/"
@@ -23,7 +23,7 @@ export default function Navbar() {
           to="/"
           className={({ isActive }) =>
             isActive
-              ? "text-blue-400 font-bold active:scale-95"
+              ? "text-blue-400 active:scale-95"
               : "hover:text-gray-300 active:scale-95"
           }
         >

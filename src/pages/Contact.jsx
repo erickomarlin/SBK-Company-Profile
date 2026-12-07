@@ -1,5 +1,6 @@
 import SBKbuilding from "/src/assets/SBKbuilding.JPG";
 import { useState } from "react";
+import { motion } from "framer-motion";
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -46,20 +47,51 @@ function Contact() {
     <div>
       <div className="bg-[url(/src/assets/background6.jpg)] bg-no-repeat bg-cover bg-center p-6 pb-12 md:px-8 md:pt-12">
         <div>
-          <h1 className="heading text-center">Contact Us</h1>
+          <motion.h1
+            initial={{ y: -50, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{
+              type: "spring",
+              stiffness: 75,
+              damping: 5,
+            }}
+            className="heading text-center"
+          >
+            Contact Us
+          </motion.h1>
         </div>
 
         {/* scrollable map */}
-        <div className="mt-12 mb-15 mx-auto max-w-300 overflow-hidden rounded-sm ">
+        <motion.div
+          initial={{ y: -50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{
+            type: "spring",
+            stiffness: 75,
+            damping: 10,
+            delay: 0.2,
+          }}
+          className="mt-12 mb-15 mx-auto max-w-300 overflow-hidden rounded-sm "
+        >
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3819.6920551269714!2d106.68710707499268!3d-6.493685693498381!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNsKwMjknMzcuMyJTIDEwNsKwNDEnMjIuOSJF!5e1!3m2!1sen!2sid!4v1793074117598!5m2!1sen!2sid"
             className="w-full h-85 border-0 "
           ></iframe>
-        </div>
+        </motion.div>
 
         {/* address and form */}
         <div className="flex max-w-300 mx-auto">
-          <div className="flex-1 border-r-2 border-slate-300 pr-4 md:pr-8">
+          <motion.div
+            initial={{ y: -50, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{
+              type: "spring",
+              stiffness: 75,
+              damping: 7,
+              delay: 0.5,
+            }}
+            className="flex-1 border-r-2 border-slate-300 pr-4 md:pr-8"
+          >
             <img
               src={SBKbuilding}
               alt="SBK Building"
@@ -69,14 +101,24 @@ function Contact() {
               PT. Semesta Building Konstruksi
             </p>
             <p className="font-bold text-sm">Head Office</p>
-            <p className="text-sm">Cidodol</p>
-            <p className="text-sm">Kel. Grogol Selatan</p>
-            <p className="text-sm">Kec. Kebayoran Lama</p>
-            <p className="text-sm">Jakarta Selatan</p>
-            <p className="text-sm">12220</p>
-          </div>
+            <p className="text-sm">Gang Ciberit No. 99 RT1 RW1,</p>
+            <p className="text-sm">Kp. Pengkolan, Cibeuteung Udik,</p>
+            <p className="text-sm">Ciseeng,</p>
+            <p className="text-sm">Bogor,</p>
+            <p className="text-sm">16385</p>
+          </motion.div>
           <div className="flex-2 pl-4 md:pl-8">
-            <form onSubmit={handleSubmit}>
+            <motion.form
+              initial={{ y: -50, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{
+                type: "spring",
+                stiffness: 75,
+                damping: 7,
+                delay: 0.8,
+              }}
+              onSubmit={handleSubmit}
+            >
               <div className="w-20 mb-2">
                 <label htmlFor="name">Name:</label>
               </div>
@@ -122,7 +164,7 @@ function Contact() {
               >
                 Submit
               </button>
-            </form>
+            </motion.form>
           </div>
           <div className="flex-1">
             <a

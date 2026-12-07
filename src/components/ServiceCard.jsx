@@ -1,5 +1,6 @@
 import generalContractorImage from "../assets/generalcontractor.jpg";
 import designAndBuildImage from "../assets/designandbuild.jpg";
+import { motion } from "framer-motion";
 
 function ServiceCard() {
   const service = [
@@ -24,14 +25,46 @@ function ServiceCard() {
     <div className="w-50 text-center mx-auto  md:grid md:grid-cols-2 md:w-3/5 md:gap-20 md:mb-20">
       {service.map((i) => (
         <div className="mt-12">
-          <img
+          <motion.img
+            initial={{ y: -50, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{
+              type: "spring",
+              stiffness: 75,
+              damping: 5,
+              delay: 0.2,
+            }}
             key={i.id}
             src={i.src}
             alt={i.alt}
             className="w-30 mx-auto rounded-xl h-50 md:w-40 md:h-60 lg:w-50 lg:h-70"
-          ></img>
-          <p className="font-bold mt-2 text-lg md:mt-4 lg:mt-6">{i.name}</p>
-          <p className="italic text-md text-justify">{i.description}</p>
+          ></motion.img>
+          <motion.p
+            initial={{ y: -50, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{
+              type: "spring",
+              stiffness: 75,
+              damping: 8,
+              delay: 0.5,
+            }}
+            className="font-bold mt-2 text-lg md:mt-4 lg:mt-6"
+          >
+            {i.name}
+          </motion.p>
+          <motion.p
+            initial={{ y: -50, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{
+              type: "spring",
+              stiffness: 75,
+              damping: 8,
+              delay: 0.9,
+            }}
+            className="italic text-md text-justify"
+          >
+            {i.description}
+          </motion.p>
         </div>
       ))}
     </div>

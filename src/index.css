@@ -1,1 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&display=swap");
+@import "tailwindcss";
 
+@theme {
+  --font-sans: "Bricolage Grotesque", sans-serif;
+  --font-main: "Outfit", sans-serif;
+  --font-playfair: "Playfair", serif;
+  --color-main: #0f172b;
+  --color-accent: #7e2a0c;
+  --color-secondarymain: #024a70;
+  --color-secondaryaccent: #502010;
+}
+
+@layer components {
+  .heading {
+    @apply text-5xl font-bold text-accent;
+  }
+  .projectImages {
+    @apply transition-all hover:scale-120 w-full h-40 object-cover rounded-md;
+  }
+}

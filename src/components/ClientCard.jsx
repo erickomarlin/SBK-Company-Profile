@@ -2,7 +2,8 @@ import riverPadelLogo from "../assets/riverpadel.jpeg";
 import jungleTennisLogo from "../assets/jungletennis.webp";
 import icaLogo from "../assets/ICA.png";
 import senresLogo from "../assets/senres.png";
-import baramultiLogo from "../assets/baramulti.png";
+import baramultiLogo from "../assets/baramulti.JPG";
+import { motion } from "framer-motion";
 
 function ClientCard() {
   const clientImage = [
@@ -36,11 +37,18 @@ function ClientCard() {
     <div className="w-50 mx-auto md:grid md:grid-cols-2 md:gap-10 md:w-180 lg:w-230 lg:grid-cols-3">
       {clientImage.map((i) => (
         <div key={i.id} className="mt-20">
-          <img
+          <motion.img
+            initial={{ y: -50, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{
+              type: "spring",
+              stiffness: 75,
+              damping: 5,
+            }}
             src={i.img}
             alt={i.alt}
             className="w-50 h-50 mx-auto rounded-xl "
-          />
+          ></motion.img>
         </div>
       ))}
     </div>
