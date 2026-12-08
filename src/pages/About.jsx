@@ -10,13 +10,13 @@ function About() {
   const x6 = useTransform(scrollY, [800, 1150], ["0vw", "200vw"]);
   const x7 = useTransform(scrollY, [1050, 1200], ["0vw", "-100vw"]);
   const x8 = useTransform(scrollY, [1100, 1250], ["0vw", "-100vw"]);
-  const x9 = useTransform(scrollY, [1250, 1400], ["0vw", "200vw"]);
+  const x9 = useTransform(scrollY, [1300, 1400], ["0vw", "200vw"]);
 
   return (
     <div className="overflow-x-hidden">
       {/* WHO WE ARE */}
       <div className="bg-[url(/src/assets/backgroundimages/background6.jpg)] bg-no-repeat bg-cover bg-center min-h-110 px-6 pt-6 pb-12 md:px-8 md:pt-12 lg:flex lg:px-12">
-        <div className="md:max-w-5xl lg:flex-2">
+        <div className="md:max-w-5xl lg:flex-2 mt-20">
           <motion.h1 style={{ x: x1 }} className="heading">
             About Us
           </motion.h1>

@@ -3,7 +3,14 @@ import coverImageJungleTennis from "../assets/coverimages/jungletennis.JPG";
 import coverImageStudio from "../assets/coverimages/studio.jpeg";
 import coverImageIca from "../assets/coverimages/ica.jpeg";
 import coverImageRestoSuma from "../assets/coverimages/restosuma.jpg";
-import coverImageSenres from "../assets/coverimages/senres.JPG";
+import coverImageRumahSenayan from "../assets/coverimages/rumahsenayan.JPG";
+import coverImagePilatesSenayan from "../assets/coverimages/pilatessenayan.JPG";
+import coverImageAvenzel from "../assets/coverimages/avenzel.JPG";
+import coverImageMallBandaraCity from "../assets/coverimages/mallbandaracity.JPG";
+import coverImageKantinRamp from "../assets/coverimages/kantinramp.jpeg";
+import coverImagePadelHajiNawi from "../assets/coverimages/padelhajinawi.JPG";
+import coverImageBioskopJatiAsih from "../assets/coverimages/bioskopjatiasih.JPG";
+import coverImageRsiaBinaMedika from "../assets/coverimages/rsiabinamedika.JPG";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
@@ -30,7 +37,6 @@ function ProjectCard() {
     "../assets/projectimages/jungletennis/*.{jpeg,jpg,png,JPG,JPEG}",
     { eager: true, import: "default" },
   );
-
   // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
   const jungleTennisImages = Object.entries(jungleTennisModules)
     .sort(([pathA], [pathB]) =>
@@ -43,35 +49,8 @@ function ProjectCard() {
     "../assets/projectimages/studio/*.{jpeg,jpg,png,JPG,JPEG}",
     { eager: true, import: "default" },
   );
-
   // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
   const studioImages = Object.entries(studioModules)
-    .sort(([pathA], [pathB]) =>
-      pathA.localeCompare(pathB, undefined, { numeric: true }),
-    )
-    .map(([, src]) => src);
-
-  // Automatically import all images in the senayan folder
-  const senayanModules = import.meta.glob(
-    "../assets/projectimages/senayan/*.{jpeg,jpg,png,JPG,JPEG}",
-    { eager: true, import: "default" },
-  );
-
-  // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
-  const senayanImages = Object.entries(senayanModules)
-    .sort(([pathA], [pathB]) =>
-      pathA.localeCompare(pathB, undefined, { numeric: true }),
-    )
-    .map(([, src]) => src);
-
-  // Automatically import all images in the baramulti folder
-  const restoSumaModules = import.meta.glob(
-    "../assets/projectimages/restosuma/*.{jpeg,jpg,png,JPG,JPEG}",
-    { eager: true, import: "default" },
-  );
-
-  // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
-  const restoSumaImages = Object.entries(restoSumaModules)
     .sort(([pathA], [pathB]) =>
       pathA.localeCompare(pathB, undefined, { numeric: true }),
     )
@@ -82,9 +61,116 @@ function ProjectCard() {
     "../assets/projectimages/ica/*.{jpeg,jpg,png,JPG,JPEG}",
     { eager: true, import: "default" },
   );
-
   // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
   const icaImages = Object.entries(icaModules)
+    .sort(([pathA], [pathB]) =>
+      pathA.localeCompare(pathB, undefined, { numeric: true }),
+    )
+    .map(([, src]) => src);
+
+  // Automatically import all images in the restosuma folder
+  const restoSumaModules = import.meta.glob(
+    "../assets/projectimages/restosuma/*.{jpeg,jpg,png,JPG,JPEG}",
+    { eager: true, import: "default" },
+  );
+  // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
+  const restoSumaImages = Object.entries(restoSumaModules)
+    .sort(([pathA], [pathB]) =>
+      pathA.localeCompare(pathB, undefined, { numeric: true }),
+    )
+    .map(([, src]) => src);
+
+  // Automatically import all images in the rumahsenayan folder
+  const rumahSenayanModules = import.meta.glob(
+    "../assets/projectimages/rumahsenayan/*.{jpeg,jpg,png,JPG,JPEG}",
+    { eager: true, import: "default" },
+  );
+  // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
+  const rumahSenayanImages = Object.entries(rumahSenayanModules)
+    .sort(([pathA], [pathB]) =>
+      pathA.localeCompare(pathB, undefined, { numeric: true }),
+    )
+    .map(([, src]) => src);
+
+  // Automatically import all images in the pilatessenayan folder
+  const pilatesSenayanModules = import.meta.glob(
+    "../assets/projectimages/pilatessenayan/*.{jpeg,jpg,png,JPG,JPEG}",
+    { eager: true, import: "default" },
+  );
+  // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
+  const pilatesSenayanImages = Object.entries(pilatesSenayanModules)
+    .sort(([pathA], [pathB]) =>
+      pathA.localeCompare(pathB, undefined, { numeric: true }),
+    )
+    .map(([, src]) => src);
+
+  // Automatically import all images in the avenzel folder
+  const avenzelModules = import.meta.glob(
+    "../assets/projectimages/office&avenzelhotel/*.{jpeg,jpg,png,JPG,JPEG}",
+    { eager: true, import: "default" },
+  );
+  // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
+  const avenzelImages = Object.entries(avenzelModules)
+    .sort(([pathA], [pathB]) =>
+      pathA.localeCompare(pathB, undefined, { numeric: true }),
+    )
+    .map(([, src]) => src);
+
+  // Automatically import all images in the mallbandaracity folder
+  const mallBandaraCityModules = import.meta.glob(
+    "../assets/projectimages/mallbandaracity/*.{jpeg,jpg,png,JPG,JPEG}",
+    { eager: true, import: "default" },
+  );
+  // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
+  const mallBandaraCityImages = Object.entries(mallBandaraCityModules)
+    .sort(([pathA], [pathB]) =>
+      pathA.localeCompare(pathB, undefined, { numeric: true }),
+    )
+    .map(([, src]) => src);
+
+  // Automatically import all images in the kantinramp folder
+  const kantinRampModules = import.meta.glob(
+    "../assets/projectimages/kantinramp/*.{jpeg,jpg,png,JPG,JPEG}",
+    { eager: true, import: "default" },
+  );
+  // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
+  const kantinRampImages = Object.entries(kantinRampModules)
+    .sort(([pathA], [pathB]) =>
+      pathA.localeCompare(pathB, undefined, { numeric: true }),
+    )
+    .map(([, src]) => src);
+
+  // Automatically import all images in the padelhajinawi folder
+  const padelHajiNawiModules = import.meta.glob(
+    "../assets/projectimages/padelhajinawi/*.{jpeg,jpg,png,JPG,JPEG}",
+    { eager: true, import: "default" },
+  );
+  // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
+  const padelHajiNawiImages = Object.entries(padelHajiNawiModules)
+    .sort(([pathA], [pathB]) =>
+      pathA.localeCompare(pathB, undefined, { numeric: true }),
+    )
+    .map(([, src]) => src);
+
+  // Automatically import all images in the bioskopjatiasih folder
+  const bioskopJatiAsihModules = import.meta.glob(
+    "../assets/projectimages/bioskopjatiasih/*.{jpeg,jpg,png,JPG,JPEG}",
+    { eager: true, import: "default" },
+  );
+  // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
+  const bioskopJatiAsihImages = Object.entries(bioskopJatiAsihModules)
+    .sort(([pathA], [pathB]) =>
+      pathA.localeCompare(pathB, undefined, { numeric: true }),
+    )
+    .map(([, src]) => src);
+
+  // Automatically import all images in the rsiabinamedika folder
+  const rsiaBinaMedikaModules = import.meta.glob(
+    "../assets/projectimages/rsiabinamedika/*.{jpeg,jpg,png,JPG,JPEG}",
+    { eager: true, import: "default" },
+  );
+  // Convert the object into a sorted array (1.jpeg, 2.jpeg, ... 22.jpeg)
+  const rsiaBinaMedikaImages = Object.entries(rsiaBinaMedikaModules)
     .sort(([pathA], [pathB]) =>
       pathA.localeCompare(pathB, undefined, { numeric: true }),
     )
@@ -130,8 +216,8 @@ function ProjectCard() {
       id: 6,
       name: "Rumah Senayan Residence",
       year: "2018-2026",
-      coverImg: coverImageSenres,
-      images: senayanImages,
+      coverImg: coverImageRumahSenayan,
+      images: rumahSenayanImages,
     },
     {
       id: 7,
@@ -173,7 +259,7 @@ function ProjectCard() {
       name: "Bioskop Jati Asih",
       year: "-",
       coverImg: coverImageBioskopJatiAsih,
-      images: BioskopJatiAsihImages,
+      images: bioskopJatiAsihImages,
     },
     {
       id: 13,
@@ -218,7 +304,7 @@ function ProjectCard() {
         damping: 5,
         delay: 0.2,
       }}
-      className="w-90  mx-auto pb-10 md:grid md:grid-cols-2 md:gap-10 md:w-180 lg:w-230  "
+      className="w-90  mx-auto pb-10 md:grid md:grid-cols-2 md:gap-10 md:w-180 lg:grid-cols-3 lg:w-full "
     >
       {projectList.map((i) => (
         <div
